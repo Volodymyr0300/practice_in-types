@@ -259,6 +259,12 @@ fn hashmap_examples() {
     // Insert key-value pairs
     scores.insert(String::from("Alice"), 10);
     scores.insert(String::from("Bob"), 20);
+    println!("Initial scores: {:?}", scores);
+
+    scores.entry(String::from("Charlie")).or_insert(30);
+    let x = scores.entry(String::from("Charlie")).or_insert(30);
+    println!("{}", x);
+    println!("After inserting Charlie: {:?}", scores);
 
     // Access a value by key
     if let Some(score) = scores.get("Alice") {
