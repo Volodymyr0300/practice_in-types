@@ -5,6 +5,8 @@ fn main() {
     struct_examples();
     enum_examples();
     vector_examples();
+
+    
 }
 
 fn tuple_examples() {
@@ -223,4 +225,22 @@ fn vector_examples() {
     // Create a vector with initial values
     let v2 = vec![1, 2, 3, 4];
     println!("v2: {:?}", v2);
+
+    enum SpreadsheetCell {
+        Int(i32),
+        Float(f64),
+        Text(String),
+    }
+    let row = vec![
+        SpreadsheetCell::Int(10),
+        SpreadsheetCell::Float(3.14),
+        SpreadsheetCell::Text(String::from("hello")),
+    ];
+    for i in &row {
+        match i {
+            SpreadsheetCell::Int(value) => println!("Int: {}", value),
+            SpreadsheetCell::Float(value) => println!("Float: {}", value),
+            SpreadsheetCell::Text(value) => println!("Text: {}", value),
+        }
+    }
 }
