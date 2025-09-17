@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 fn main() {    
     
     tuple_examples();
@@ -5,8 +7,7 @@ fn main() {
     struct_examples();
     enum_examples();
     vector_examples();
-
-    
+    hashmap_examples();
 }
 
 fn tuple_examples() {
@@ -243,4 +244,41 @@ fn vector_examples() {
             SpreadsheetCell::Text(value) => println!("Text: {}", value),
         }
     }
+}
+
+fn hashmap_examples() {
+    println!("\nHashMap Examples:");
+    println!("
+    Dynamic size. 
+    \nStores key-value pairs. 
+    \nMethods to add, remove, and access items.");
+
+    // Create a new HashMap
+    let mut scores = HashMap::new();
+
+    // Insert key-value pairs
+    scores.insert(String::from("Alice"), 10);
+    scores.insert(String::from("Bob"), 20);
+
+    // Access a value by key
+    if let Some(score) = scores.get("Alice") {
+        println!("Alice's score: {}", score);
+    }
+
+    // Iterate over key-value pairs
+    for (key, value) in &scores {
+        println!("{}: {}", key, value);
+    }
+
+    // Update a value
+    scores.insert(String::from("Alice"), 15);
+    println!("Updated Alice's score: {:?}", scores.get("Alice"));
+
+    // Remove a key
+    scores.remove("Bob");
+    println!("After removing Bob: {:?}", scores);
+
+    // Check if a key exists
+    println!("Contains Alice? {}", scores.contains_key("Alice"));
+    println!("Contains Bob? {}", scores.contains_key("Bob"));
 }
